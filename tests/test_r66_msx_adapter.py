@@ -460,7 +460,7 @@ class TestTruckRulesR67:
         # corridor guard stay
         pol = Mission1Policy()
         ident = pol.identity()
-        assert ident["policy_version"] == "2.6.1"
+        assert ident["policy_version"] == "2.6.2"
         assert ident["truck_rules"] == "r82_chipfire_kill"
 
     def test_hold_backs_off_point_blank(self):

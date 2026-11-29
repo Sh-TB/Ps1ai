@@ -93,10 +93,10 @@ GRID_K0 = 148                    # the fight_f grid point (k=0)
 
 class TestConnectWindow:
     def test_version_and_identity(self):
-        assert POLICY_VERSION == "2.6.1"
+        assert POLICY_VERSION == "2.6.2"
         p = Mission1Policy()
         ident = p.identity()
-        assert ident["policy_version"] == "2.6.1"
+        assert ident["policy_version"] == "2.6.2"
         # v2.1.0 (R73): the rear-escort exemption ships (the
         # k=3 owned-window hold removed); the v2.0.0 hybrid gate
         # (the full +-2f tolerance + the idle-hold re-selection)

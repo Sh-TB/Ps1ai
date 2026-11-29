@@ -393,7 +393,7 @@ from ps1play.runtime.interfaces import (ActionDecision, GameObservation,
                                         Policy)
 
 POLICY_NAME = "msx_mission1_rules"
-POLICY_VERSION = "2.6.1"
+POLICY_VERSION = "2.6.2"
 
 # the hold band's inner edge (the R67 loop-probe lesson: holding at
 # dx 52 — point-blank in the truck gun's line — LOST the duel; the
@@ -873,7 +873,16 @@ class Mission1Policy(Policy):
                             and not (phase_open
                                      and (e[0] > 0) != (dx_t > 0))),
                            None)
-            if soldier is not None:
+            if soldier is not None and not (
+                    self._respawned or self._truck_fight_f >= 500):
+                # R87 COMBO (the r86 forensics): the truck_hold fire
+                # = THE CHIP SOURCE (the truck-aimed bullets; the
+                # r86 boot-4: the escort preemption at the fight_f
+                # >= 500 froze the a4 at 160 — the boot-2's
+                # lane-bypass drove the a4 to 120!).  At the endgame
+                # the escort branch yields so the truck_hold chips
+                # flow; the pre-endgame escort handling unchanged
+                # (the D7/R49 law)
                 side_s = "R" if soldier[0] > 0 else "L"
                 if self._facing != side_s:
                     mv = turn_toward(side_s)
@@ -882,21 +891,10 @@ class Mission1Policy(Policy):
                                        "escort_dx": soldier[0]}
                     return mv
                 if self._fire_cd == 0:
-                    # R84: the ENDGAME CADENCE — at the fight_f >= 500
-                    # (or post-respawn) the aimed fire runs at the
-                    # 13f cadence (the R71 chip law: 13 chips x 13f =
-                    # 169f -> the kill ~1845 BEFORE the scripted
-                    # death #1 at 1884 -> the CLEAN resolve -> the
-                    # m2_gate); the bullets pierce the marchers (the
-                    # R51 law) so the escort hold loses nothing
-                    self._fire_cd = FIRE_COOLDOWN if not (
-                        self._respawned or
-                        self._truck_fight_f >= 500) else 13
+                    self._fire_cd = FIRE_COOLDOWN
                     self._last_diag = {"rule": "truck_escort_first",
                                        "target_dx": round(soldier[0], 1),
-                                       "target_sc": soldier[1],
-                                       "endgame": self._truck_fight_f
-                                           >= 500}
+                                       "target_sc": soldier[1]}
                     return "FIRE"
             # T7 REMOVED in v1.6.0 (the R68 probe correction): the
             # budget-spent blast retreat stood DOWN the fight while
@@ -993,7 +991,9 @@ class Mission1Policy(Policy):
             # 500 arm starts ~f1650 -> the kill ~1845 -> the CLEAN
             # resolve -> the m2_gate)
             if (self._respawned or self._truck_fight_f >= 500) \
-                    and soldier is None and not phase_open \
+                    and (soldier is None or self._respawned
+                         or self._truck_fight_f >= 500) \
+                    and not phase_open \
                     and self._truck_fight_f not in TRUCK_VOLLEY_SCHEDULE:
                 if self._fire_cd > 0:
                     self._fire_cd -= 1
@@ -1143,7 +1143,16 @@ class Mission1Policy(Policy):
             # because the 90f cadence spent it on 3 lobs; C1 above
             # fires the R38 gre40 max-DPS cadence so the kill lands
             # INSIDE the window.
-            if gren > 0:
+            if gren > 0 and not (self._respawned or
+                                 self._truck_fight_f >= 500):
+                # R86: the ENDGAME APPROACH LOCK — the approach walk
+                # hijacked the endgame (the r86 boot-2: 156 frames
+                # 1715-1860 walking to the throw position while the
+                # corridor blocked the throw — the chips froze at
+                # a4 120 and the scripted death landed at 1884);
+                # at the endgame the chip-fire owns the frames (the
+                # kill math: 12 chips x 13f from the a4 120 = 156f
+                # -> the kill ~1867 BEFORE the death)
                 if self._fire_cd > 0:
                     self._fire_cd -= 1
                 if self._gren_cd > 0:

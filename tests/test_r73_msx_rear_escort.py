@@ -101,7 +101,7 @@ class TestShippedRule:
     def test_version_and_identity(self):
         # re-anchored -> v2.3.0 (R75): the extended head grid
         # ships; the exemption itself is unchanged (the tail rule)
-        assert POLICY_VERSION == "2.6.1"
+        assert POLICY_VERSION == "2.6.2"
         ident = Mission1Policy().identity()
         assert ident["truck_rules"] == "r82_chipfire_kill"
 
@@ -161,12 +161,14 @@ class TestLawsPreserved:
         a, diag = decide(p, ents=[TRUCK_L, REAR_ESCORT])
         assert a == "FIRE"
         assert diag["rule"] == "truck_escort_first"
-        # and a phase-HOLD frame (the gate closed by the booked k)
+        # and a phase-HOLD frame (the gate closed by the booked k):
+        # R87 — at the endgame the escort branch yields (the
+        # truck_hold chips = the kill path; the boot-4 forensics)
         p = at_clock(K3_THROW, facing="R")
         p._phase_last_k = 3              # the window already spent
         a, diag = decide(p, ents=[TRUCK_L, REAR_ESCORT])
         assert a == "FIRE"
-        assert diag["rule"] == "truck_escort_first"
+        assert diag["rule"] == "respawn_chip_fire", (a, diag)
 
     def test_corridor_guard_governs_exempted_throw(self):
         # the exemption removes the REAR hold, not the C2 guard: a
@@ -204,13 +206,12 @@ class TestNoBudgetLeak:
     def test_one_throw_per_window_with_exemption(self):
         # the bookkeeping guard: after the exempted k=3 throw the
         # same window does NOT double-throw (the gate re-closes on
-        # the booked k; the rear escort re-holds — the player faces
-        # R, the r72b1 rear-fire state, so the escort rule fires
-        # without the turn frame)
+        # the booked k; R87 — the escort yields at the endgame (the
+        # truck_hold chips flow — the boot-4 forensics)
         p = at_clock(K3_THROW)
         decide(p, ents=[TRUCK_L, REAR_ESCORT])
         p._facing = "R"
         p._gren_cd = 0                    # force the next frame armed
         a, diag = decide(p, ents=[TRUCK_L, REAR_ESCORT])
         assert a == "FIRE"
-        assert diag["rule"] == "truck_escort_first"
+        assert diag["rule"] == "respawn_chip_fire", (a, diag)

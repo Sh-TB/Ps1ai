@@ -73,7 +73,7 @@ def fresh(fight_f, facing="L"):
 
 class TestExtendedGrid:
     def test_version_and_identity(self):
-        assert POLICY_VERSION == "2.6.1"
+        assert POLICY_VERSION == "2.6.2"
         ident = Mission1Policy().identity()
         assert ident["truck_rules"] == "r82_chipfire_kill"
 

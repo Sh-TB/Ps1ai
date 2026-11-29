@@ -100,7 +100,7 @@ class TestShippedDefault:
         # then the stream handoff; the hybrid gate itself is
         # unchanged (the R72 calibration table: k=2 owns the
         # connect on the idle-hold stream 4/4)
-        assert POLICY_VERSION == "2.6.1"
+        assert POLICY_VERSION == "2.6.2"
         ident = Mission1Policy().identity()
         assert ident["truck_rules"] == "r82_chipfire_kill"
 

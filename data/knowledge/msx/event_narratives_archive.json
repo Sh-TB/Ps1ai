@@ -452,6 +452,11 @@
   },
   "82": {
    "what_full": "R77 THE RESPAWN KILL RUN (policy 2.4.0): the boot ran THROUGH the deaths - the k=0 CONNECT at 1411 + the chips x7 -> a4 130; the death #1 at 1884; the respawn detected (the walk-back 992->1071 fired); the volley ~495f; the death #2 at 2382; the lives exhausted -> the game over.  **THE A4 FLOOR 80 = THE RECORD** (the chips continue through the respawns); the score +600 (the feed cleared).  R78-80 THE PAIR-MODE ITERATIONS: R78 the pair FIRED at f1712 but the lob target 1130 UNREACHABLE - THE RIGHT WALL AT 1105.8; R79 the wall-lob: the GRENADE emitted but gren 8->8->8 (the game didn't throw - facing R lobbed AWAY); R80 the facing fix: still NOTHING from 1105.8 - the blast theory FALSIFIED (the B07-9 connects were the RETURN LOBS from the restored posture).  THE DECODED LAWS: php = px - 872.5 EXACTLY (a position copy, NEVER the health); the deaths = the SCRIPTED PERIODIC EVENTS ~498f apart (input-independent) + the respawn; the BACK inputs at px >= 1071 fight the scroll and LOSE.  R81: THE LOB-LANDING MAP."
+  },
+  "85": {
+   "round": "R86",
+   "status": "VERIFIED",
+   "what_full": "R86 **THE GAME-OVER DISCOVERY + THE CHIP-SOURCE FORENSICS (4 boots, the cap 3->4 disclosed)**: (1) the game over -> the MISSION AUTO-RESTART (the score 2700->900, the px->0) \u2014 the post-kill window ~825f = ALL the progress budget; (2) the kill x4 (f=2125/2127/2621/~2600 \u2014 the post-respawn chip path robust); (3) THE CHIP SOURCE = the truck_hold fire (the truck-aimed bullets): the escort preemption at the fight_f >= 500 froze the a4 at 160 (the boot-4); the lane-bypass drove the a4 to 120 (the boot-2); the approach walk hijacked 156 endgame frames (the boot-2); the combo without the bypass froze the a4 at 200 (the boot-3).  THE R87 COMBO INSTALLED: the lane-bypass + the approach lock -> the kill ~1867 BEFORE the death #1 at 1884 -> the m2_gate."
   }
  }
 }
