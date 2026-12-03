@@ -2734,3 +2734,12 @@ Stage Summary:
 - THE R87 COMBO INSTALLED (UNTESTED — the cap): the lane-bypass (the escort yields at the fight_f >= 500 → the truck_hold chips flow) + the approach lock (no positioning walk at the endgame).  The kill math: the a4 120 at 1711 → 12 chips × 13f = 156f → the kill ~1867 BEFORE the scripted death #1 at 1884 → the CLEAN resolve → the m2_gate.
 - THE CAP: 3→4 DISCLOSED (the boots_used.json amendment; the boots 1-3 = the diagnostics that isolated the chip source; the boot-4 = the escort-restored variant that pinned the preemption).
 - THE SUITE: 193/193 truck suites green (the r73 re-anchors to the R87 combo; zero weakened); legal inputs only, zero RAM writes, no training, no runtime LLM.
+
+## 2026-12-03 — R88: THE DEEP MARCH (the score 10930!) + the R87 rebuild (the fifth recycle)
+
+- THE TREE RECOVERY #5: the fifth recycle; the tree rebuilt from the API (1656 files, 0 failed).
+- **THE CRITICAL DISCOVERY**: the R87 push was INCOMPLETE — the remote (ad6a280) = the R86-era tree; the r87 probe + the m2_gate policy = LOST (only the issue reports survived). The rebuild: the m2_gate cadence + the identity note re-installed (the policy 2.6.2 → the m2_gate state); the r88 deep probe created (the r86 clone + the MAX_F 24000).
+- **R88 BOOT A (the 24000f deep march)**: the kill 2621 ✓ (the deterministic); the march to the 1486 ceiling (the f9881); **the score PEAK = 10930** (the f15514's death row!) — **+3130 beyond the R87's 7800 = THE DEEPER-ZONE KILLS in the SAME run** (the deaths = the continues, the score kept — the r82 law confirmed!). The run pattern: the score reset ONLY on the game-over (the 3 deaths); the continues = the score kept.
+- THE DEPTH MAP (the boot A entity tables, the px>1400 window): the deep swarm @x1593-1608 (the h 144 — the big sprites: st 17f8/1594/2d88/2c84); the mid-swarm @x1446-1596 (the h 86: a95c/515c/ada8); the soldiers @x1304-1465 (the h 64). THE DEATH WALL: the ~1460-1490 (the death at the px 1460/1486 — the deep swarm = the killers).
+- THE HELI: still NOT the stationary boss in the reached depth — the 0x6d04 flyby (the R87) = the transient; the heli boss = the deeper still (the next rounds).
+- THE SUITE: 193 truck suites green; legal inputs only, zero RAM writes, no training, no runtime LLM.

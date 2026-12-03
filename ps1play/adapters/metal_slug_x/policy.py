@@ -966,7 +966,17 @@ class Mission1Policy(Policy):
                             "rule": "truck_chip_turn",
                             "truck_dx": round(dx_t, 1)}
                         return mv
-                    self._fire_cd = FIRE_COOLDOWN
+                    # R88 (the R87 re-install): THE m2_gate CADENCE
+                    # — the chip fire at the endgame runs 13f (the
+                    # R71 chip law): the r87 boot-1 drove the a4 to
+                    # 160 at the fight_f 492 at the 28f cadence —
+                    # the remaining 160 = 16 chips x 13f = 208f ->
+                    # the kill ~1851 BEFORE the scripted death #1 at
+                    # 1884 -> the CLEAN resolve -> the 3 lives
+                    # intact -> the march past the pin -> S001
+                    self._fire_cd = FIRE_COOLDOWN if not (
+                        self._respawned or
+                        self._truck_fight_f >= 500) else 13
                     self._last_diag = {
                         "rule": "truck_chip_fire",
                         "truck_dx": round(dx_t, 1),
@@ -1470,6 +1480,15 @@ class Mission1Policy(Policy):
             return "HOP"
 
         # ---- cooldowns + default walk -------------------------------
+        # R88 IDENTITY NOTE (the R87 forensics): the slot-13 entity
+        # (st 0xaa94/0xabdc, h~207, the entity a4=300 constant) = THE
+        # TRUCK ITSELF (the sprite size; the damage lives in the
+        # encounter watch, NOT the entity field); code 6 = THE GROUND
+        # SOLDIER (the R67 law, test_sc6_never_truck) — a heli-fight
+        # block on code 6 was WRONG and reverted in the r87 session.
+        # The real helicopter = the deeper encounter (S001/S002),
+        # reached via the m2_gate no-death truck kill + the deep
+        # march (the r87 boots 3/6/7/8: the px 1486, the score 7800).
         # the v1.0.0 walk-path tick VERBATIM (v1.3.0 restoration: the
         # v1.2.0 top-of-decide tick changed the fire cadence 13f->12f
         # and the deterministic wave trajectory diverged — the
