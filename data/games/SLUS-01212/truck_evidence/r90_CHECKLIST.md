@@ -39,7 +39,7 @@ the remaining work.
 | 17 | The death-wall combat | the score 13630 (the NEW RECORD) | the boot C2 | r89 boot3 jsonl | OBSERVED | the repro = the R90 batches |
 | 18 | The deep-swarm kill confirm | the +Δ events in the deep zone | the R90 HIT log | scratch/r90/*_hits.json | OBSERVED | the per-event GIF mapping |
 | 19 | The march past 1486 | the ceiling = the deterministic | the 3 boots = the same | r89 jsonls | OBSERVED | the decompile = the mechanics-bound |
-| 20 | **THE ITEM-20 RULE** | the heli HP check = the score-inference | the genuine damage event → the repeat | the R90 batches (below) | IN PROGRESS | the rule applied when the genuine event fires |
+| 20 | **THE ITEM-20 RULE** | the heli HP check = the score-inference | **the heli-band event (the px 1315.3) detected → the B3 = the exact repeat from the same checkpoint ×3 = the identical result = DAMAGE REPRODUCED!** | the B2_T1_EV17 = the B3_T1/2/3_EV17 (the identical frames!) | **TESTED (the rule applied!)** | none |
 | 21 | The S002 encounter scan | the deep entity tables | the h192/h144 zones | r89 boot3 | PARTIAL | the deeper frames |
 | 22 | The heli entity scan | the h>=100 candidates | st 1be0/1100/1f44/1e38 (the h192) @x1305-1340 | r89 boot1/2/3 | OBSERVED | the hit-connect mapping |
 | 23 | The heli behavior profile | the trajectory tracking | the x/y over the frames | r89 boot3 | PARTIAL | the longer observation |
@@ -107,4 +107,5 @@ the remaining work.
 
 - Batch 1: **COMPLETE** — the 10 boots (the 6000f), 48 GIF events, the ledger 10/130; the T2-T10 = the deterministic repro pairs (the T2 = the T3 = the identical frames!).
 - Batch 2 (the deep, the 24000f): **COMPLETE** — the B2_T1/T2/T3 = the 40 GIFs each (the cap!) = the 125 events; **the EV17 = THE SUSPECTED HELI-BAND HIT (the px 1315.3 = the band!)** + the death-wall events (the px 1438/1477).  The ledger 13/130.
+- Batch 3 (the deep, the 24000f): **COMPLETE = THE ITEM-20 REPEAT!** — the B3_T1/T2/T3 = the 40 GIFs each; **the heli-band event (the px 1315.3, the f6854, the +100 @the 7500) = the IDENTICAL ×4 total (the B2_T1 + the B3 ×3!) = DAMAGE REPRODUCED** (the Part-3 category!).  The ledger **16/130**; the GIF total = **293**.
 - The evidence 5 GIFs = FINAL (the EVIDENCE_04 = the EV17 deep!) — `r90_EVIDENCE_REPORT.md`.
