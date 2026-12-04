@@ -2743,3 +2743,11 @@ Stage Summary:
 - THE DEPTH MAP (the boot A entity tables, the px>1400 window): the deep swarm @x1593-1608 (the h 144 — the big sprites: st 17f8/1594/2d88/2c84); the mid-swarm @x1446-1596 (the h 86: a95c/515c/ada8); the soldiers @x1304-1465 (the h 64). THE DEATH WALL: the ~1460-1490 (the death at the px 1460/1486 — the deep swarm = the killers).
 - THE HELI: still NOT the stationary boss in the reached depth — the 0x6d04 flyby (the R87) = the transient; the heli boss = the deeper still (the next rounds).
 - THE SUITE: 193 truck suites green; legal inputs only, zero RAM writes, no training, no runtime LLM.
+
+## 2026-12-04 — R89: THE 50-ITEM HELI CAMPAIGN — THE CHECKPOINT + THE SCORE 13630!
+
+- **THE CHECKPOINT DISCIPLINE (the owner directive!)**: the savestate = the core serialize/unserialize (the r79's episode-anchor descendant!) — the kill-point checkpoint = the 16MB blob at the f2621, the SAVE 0.04s, the LOAD **0.00s = THE INSTANT** (the C1's px 1082 at the f1 — no re-walking!). The ~2600f saved per boot = the 100-test campaign enabled.
+- **THE 50-ITEM PLAN**: `data/games/SLUS-01212/truck_evidence/r89_PLAN_50.md` (the A-F: the infrastructure/the source/the march/the fight/the 100 tests/the wrap).
+- **THE HELI CANDIDATES**: st=0xb378 (the h 225) = **THE PLAYER'S OWN ROW** (the x = the player's range 306-1590 — the false lead!); the real candidates = the h192 entities @x1305-1340 (st 1be0/1100/1f44/1e38). The entity a4 = 0 always = the NOT-HP field — the HP = the score-inference (the owner's rule: the "جونش کمتر شد" = the score jumps = the hits!).
+- **BOOT C2 (the 48000f)**: the score peak = **13630** (the f23825!) = **+2700 beyond the r88's 10930 = THE DEEPER KILLS**; the max px 1486 (the deterministic ceiling ✓); the scores non-monotonic (the game-over resets ✓).
+- The boots: the C0 (the save), the C1 (the load test), the C2 (the deep march) = the 3/130. The suite 48 green. Legal inputs only, zero RAM writes, no training, no runtime LLM.
